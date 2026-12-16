@@ -309,9 +309,19 @@ function showAuth(mode) {
 
 function showGrowApp() {
   $('authScreen').style.display = 'none';
-  document.querySelector('.app').style.display = 'grid';
+
+  const app = document.querySelector('.app');
+  app.style.display = 'grid';
+  app.style.width = '100%';
+  app.style.maxWidth = '1100px';
+  app.style.margin = '0 auto';
+
   const mobileNav = document.querySelector('.mobile-nav');
   if (mobileNav) mobileNav.style.display = '';
+
+  renderPosts();
+  renderPeople();
+  renderProfile();
 }
 
 async function authRegister() {
