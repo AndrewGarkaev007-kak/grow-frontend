@@ -267,7 +267,118 @@ $('editName').value=profile.name||'';
 $('editUsername').value=profile.username||'';
 $('editBio').value=profile.bio||'';
 }
-renderPosts();renderPeople();renderProfile();
+
+const GROW_API = 'https://grow-server-1-pezq.onrender.com';
+
+function showAuth(mode) {
+  $('authScreen').style.display = 'flex';
+  $('loginForm').style.display = mode === 'login' ? 'block' : 'none';
+  $('registerForm').style.display = mode === 'register' ? 'block' : 'none';
+  $('authMessage').textContent = '';
+  document.querySelector('.app').style.display = 'none';
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav) mobileNav.style.display = 'none';
+}
+
+function showGrowApp() {
+  $('authScreen').style.display = 'none';
+  document.querySelector('.app').style.display = 'grid';
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav) mobileNav.style.display = '';
+}
+
+async function authRegister() {
+  const name = $('regName').value.trim();
+  const username = $('regUsername').value.trim().replace(/^@/, '');
+  const contact = $('regContact').value.trim();
+  const password = $('regPassword').value;
+
+  if (!name || !username || !contact || !password) {
+    $('authMessage').textContent = 'Заполни все поля';
+    return;
+  }
+
+  $('authMessage').textContent = 'Создаём аккаунт...';
+
+  try {
+    const response = await fetch(GROW_API + '/api/auth/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, username, contact, password})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || data.message || 'Ошибка регистрации');
+
+    completeGrowLogin(data);
+  } catch (error) {
+    $('authMessage').textContent = error.message;
+  }
+}
+
+async function authLogin() {
+  const contact = $('loginContact').value.trim();
+  const password = $('loginPassword').value;
+
+  if (!contact || !password) {
+    $('authMessage').textContent = 'Введи телефон и пароль';
+    return;
+  }
+
+  $('authMessage').textContent = 'Входим...';
+
+  try {
+    const response = await fetch(GROW_API + '/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({contact, password})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || data.message || 'Ошибка входа');
+
+    completeGrowLogin(data);
+  } catch (error) {
+    $('authMessage').textContent = error.message;
+  }
+}
+
+function completeGrowLogin(data) {
+  localStorage.setItem('grow_token', data.token);
+  localStorage.setItem('grow_user', JSON.stringify(data.user));
+  showGrowApp();
+}
+
+async function startGrowAuth() {
+  const token = localStorage.getItem('grow_token');
+
+  if (!token) {
+    showAuth('login');
+    return;
+  }
+
+  try {
+    const response = await fetch(GROW_API + '/api/me', {
+      headers: {'Authorization': 'Bearer ' + token}
+    });
+
+    if (!response.ok) throw new Error('Сессия истекла');
+
+    const data = await response.json();
+    localStorage.setItem('grow_user', JSON.stringify(data.user || data));
+    showGrowApp();
+  } catch (error) {
+    localStorage.removeItem('grow_token');
+    localStorage.removeItem('grow_user');
+    showAuth('login');
+  }
+}
+
+startGrowAuth();
+
+  renderPosts();renderPeople();renderProfile();
 </script>
 </body>
 </html>
