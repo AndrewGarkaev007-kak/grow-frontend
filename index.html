@@ -1,1 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROW</title>
 
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090d12;
+  color: #f5f7fa;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 65px;
+  background: #101720;
+  border-bottom: 1px solid #26313c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #69e99a;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.search {
+  background: #202a35;
+  border: 1px solid #303d49;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: white;
+  width: 230px;
+  outline: none;
+}
+
+.layout {
+  max-width: 1250px;
+  margin: auto;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 230px;
+  gap: 20px;
+}
+
+.panel {
+  background: #111922;
+  border: 1px solid #26313c;
+  border-radius: 15px;
+  padding: 17px;
+}
+
+.sidebar {
+  height: fit-content;
+  position: sticky;
+  top: 85px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu button {
+  background: transparent;
+  border: none;
+  color: #b7c1cc;
+  padding: 13px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.menu button:hover,
+.menu button.active {
+  background: #1d2c28;
+  color: #69e99a;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.welcome {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #87939f;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.create-post textarea {
+  width: 100%;
+  height: 90px;
+  background: #202a35;
+  border: 1px solid #34414e;
+  border-radius: 11px;
+  padding: 13px;
+  color: white;
+  margin: 15px 0;
+  resize: vertical;
+  outline: none;
+  font: inherit;
+}
+
+.green-button {
+  background: #69e99a;
+  color: #08130d;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.green-button:hover {
+  background: #8af5b0;
+}
+
+.post {
+  background: #111922;
+  border: 1px solid #26313c;
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #244b39;
+  color: #69e99a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.username {
+  font-weight: bold;
+}
+
+.time {
+  color: #87939f;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.post-text {
+  color: #d7dfe7;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-top: 1px solid #26313c;
+  padding-top: 13px;
+}
+
+.actions button {
+  color: #aab5c1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.actions button.liked {
+  color: #69e99a;
+}
+
+.rightbar h3 {
+  margin-bottom: 14px;
+}
+
+.rightbar p {
+  color: #aab5c1;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.profile-info {
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  margin: 10px auto;
+  border-radius: 50%;
+  background: #244b39;
+  color: #69e99a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #202a35;
+  border: 1px solid #34414e;
+  color: white;
+}
+
+.empty {
+  color: #87939f;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .sidebar,
+  .rightbar {
+    display: none;
+  }
+
+  .search {
+    width: 130px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GROW</div>
+  <input
+    class="search"
+    id="search"
+    placeholder="Поиск публикаций..."
+    oninput="searchPosts()"
+  >
+  <div>🌱</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar panel">
+  <div class="menu">
+    <button class="active" onclick="showSection('home',this)">🏠 Главная</button>
+    <button onclick="showSection('profile',this)">👤 Мой профиль</button>
+    <button onclick="showSection('friends',this)">👥 Друзья</button>
+    <button onclick="showSection('messages',this)">💬 Сообщения</button>
+    <button onclick="showSection('notifications',this)">🔔 Уведомления</button>
+    <button onclick="showSection('settings',this)">⚙️ Настройки</button>
+  </div>
+</aside>
+
+<main class="main">
+
+<section id="home" class="section active">
+
+  <div>
+    <div class="welcome">Добро пожаловать в GROW 🌱</div>
+    <div class="subtitle">Расти. Общайся. Создавай.</div>
+  </div>
+
+  <div class="panel create-post">
+    <h3>Создать публикацию</h3>
+    <textarea id="postInput" placeholder="Что у тебя нового?"></textarea>
+    <button class="green-button" onclick="createPost()">Опубликовать</button>
+  </div>
+
+  <div id="feed"></div>
+
+</section>
+
+<section id="profile" class="section">
+  <div class="panel profile-info">
+    <h2>Мой профиль</h2>
+
+    <div class="profile-avatar" id="profileAvatar">G</div>
+
+    <label class="green-button">
+      Изменить фото
+      <input type="file" id="avatarInput" accept="image/*" hidden>
+    </label>
+
+    <input id="nameInput" placeholder="Твоё имя">
+
+    <input id="usernameInput" placeholder="@username">
+
+    <textarea id="bioInput" placeholder="Расскажи о себе"></textarea>
+
+    <button class="green-button" onclick="saveProfile()">Сохранить профиль</button>
+  </div>
+</section>
+
+<section id="friends" class="section">
+  <div class="panel">
+    <h2>Друзья 👥</h2>
+    <p class="empty">Здесь появятся твои друзья.</p>
+  </div>
+</section>
+
+<section id="messages" class="section">
+  <div class="panel">
+    <h2>Сообщения 💬</h2>
+    <p class="empty">Раздел сообщений пока в разработке.</p>
+  </div>
+</section>
+
+<section id="notifications" class="section">
+  <div class="panel">
+    <h2>Уведомления 🔔</h2>
+    <p class="empty">Пока уведомлений нет.</p>
+  </div>
+</section>
+
+<section id="settings" class="section">
+  <div class="panel">
+    <h2>Настройки ⚙️</h2>
+    <p class="subtitle">Настройки приложения GROW.</p>
+    <button class="green-button" onclick="resetData()">Сбросить локальные данные</button>
+  </div>
+</section>
+
+</main>
+
+<aside class="rightbar panel">
+  <h3>Твой GROW</h3>
+  <p>🌱 Развивайся</p>
+  <p>👥 Находи друзей</p>
+  <p>💬 Общайся</p>
+  <p>🚀 Создавай новое</p>
+</aside>
+
+</div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem("growPosts") || "[]");
+
+let profile = JSON.parse(
+  localStorage.getItem("growProfile") ||
+  '{"name":"Пользователь","username":"@grow_user","bio":"","avatar":""}'
+);
+
+function savePosts() {
+  localStorage.setItem("growPosts", JSON.stringify(posts));
+}
+
+function saveProfile() {
+  profile.name = document.getElementById("nameInput").value || "Пользователь";
+  profile.username = document.getElementById("usernameInput").value || "@grow_user";
+  profile.bio = document.getElementById("bioInput").value;
+
+  localStorage.setItem("growProfile", JSON.stringify(profile));
+  renderProfile();
+
+  alert("Профиль сохранён!");
+}
+
+function renderProfile() {
+  document.getElementById("nameInput").value = profile.name;
+  document.getElementById("usernameInput").value = profile.username;
+  document.getElementById("bioInput").value = profile.bio;
+
+  const avatar = document.getElementById("profileAvatar");
+
+  avatar.innerHTML = profile.avatar
+    ? '<img src="' + profile.avatar + '" alt="Аватар">'
+    : profile.name.charAt(0).toUpperCase();
+}
+
+document.getElementById("avatarInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Фото должно быть меньше 2 МБ.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    profile.avatar = reader.result;
+    localStorage.setItem("growProfile", JSON.stringify(profile));
+    renderProfile();
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function createPost() {
+  const input = document.getElementById("postInput");
+  const text = input.value.trim();
+
+  if (!text) {
+    alert("Напиши что-нибудь перед публикацией.");
+    return;
+  }
+
+  posts.unshift({
+    id: Date.now(),
+    author: profile.name,
+    text: text,
+    time: new Date().toLocaleString("ru-RU"),
+    likes: 0,
+    liked: false
+  });
+
+  savePosts();
+  input.value = "";
+  renderPosts();
+}
+
+function likePost(id) {
+  const post = posts.find(item => item.id === id);
+
+  if (!post) return;
+
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+
+  savePosts();
+  renderPosts();
+}
+
+function renderPosts() {
+  const feed = document.getElementById("feed");
+
+  if (!posts.length) {
+    feed.innerHTML = '<div class="panel empty">Пока нет публикаций. Создай первую! 🌱</div>';
+    return;
+  }
+
+  feed.innerHTML = posts.map(post => `
+    <article class="post">
+      <div class="post-header">
+        <div class="avatar">${escapeHTML(post.author.charAt(0))}</div>
+        <div>
+          <div class="username">${escapeHTML(post.author)}</div>
+          <div class="time">${escapeHTML(post.time)}</div>
+        </div>
+      </div>
+
+      <div class="post-text">${escapeHTML(post.text)}</div>
+
+      <div class="actions">
+        <button
+          class="${post.liked ? 'liked' : ''}"
+          onclick="likePost(${post.id})"
+        >
+          ${post.liked ? '♥' : '♡'} Нравится (${post.likes})
+        </button>
+        <button onclick="alert('Комментарии появятся в следующей версии!')">
+          💬 Комментировать
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function showSection(id, button) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".menu button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+}
+
+function searchPosts() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.getElementById("feed").innerHTML = posts
+    .filter(post =>
+      post.text.toLowerCase().includes(query) ||
+      post.author.toLowerCase().includes(query)
+    )
+    .map(post => `
+      <article class="post">
+        <div class="username">${escapeHTML(post.author)}</div>
+        <div class="post-text">${escapeHTML(post.text)}</div>
+        <div class="actions">
+          <button onclick="likePost(${post.id})">
+            ♡ Нравится (${post.likes})
+          </button>
+        </div>
+      </article>
+    `).join("") || '<div class="panel empty">Ничего не найдено.</div>';
+}
+
+function resetData() {
+  if (!confirm("Удалить все локальные публикации и профиль?")) return;
+
+  localStorage.removeItem("growPosts");
+  localStorage.removeItem("growProfile");
+
+  location.reload();
+}
+
+renderProfile();
+renderPosts();
+</script>
+
+</body>
+</html>
