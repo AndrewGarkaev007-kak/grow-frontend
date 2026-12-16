@@ -144,11 +144,97 @@ body > .app {
 .app {
   background: transparent;
 }
+/* GROW GEOMETRIC FLOW */
+
+.geometry-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.geometry-burst span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 100px;
+
+  background: radial-gradient(
+    circle,
+    #050505 0 42%,
+    #777 46%,
+    #292929 72%,
+    #aaa 100%
+  );
+
+  opacity: 0;
+  animation: geometryFly 5s ease-out infinite;
+  filter: drop-shadow(0 0 8px #777);
+}
+
+.geometry-burst span:nth-child(1) {
+  --x: -42vw;
+  --y: -42vh;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.geometry-burst span:nth-child(2) {
+  --x: 40vw;
+  --y: -35vh;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  animation-delay: -1s;
+}
+
+.geometry-burst span:nth-child(3) {
+  --x: -38vw;
+  --y: 38vh;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation-delay: -2s;
+}
+
+.geometry-burst span:nth-child(4) {
+  --x: 42vw;
+  --y: 40vh;
+  clip-path: polygon(15% 15%, 85% 15%, 85% 85%, 15% 85%);
+  animation-delay: -3s;
+}
+
+.geometry-burst span:nth-child(5) {
+  --x: 0vw;
+  --y: -48vh;
+  border-radius: 50%;
+  animation-delay: -4s;
+}
+
+@keyframes geometryFly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1.5) rotate(180deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
 
 <body>
-
+<div class="geometry-burst">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
 <div id="authScreen" style="display:none;min-height:100vh;background:#090909;color:white;align-items:center;justify-content:center;padding:20px">
   <div style="width:100%;max-width:380px;background:#111;border:1px solid #262626;border-radius:20px;padding:28px">
     <h1>GROW.</h1>
