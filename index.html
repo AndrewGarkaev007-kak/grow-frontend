@@ -248,20 +248,37 @@ button {
   font-family: 'Igra Sans', sans-serif;
   font-weight: 600;
   letter-spacing: 0.2px;
-}
-
-input, textarea {
-  font-family: 'Igra Sans', sans-serif;
+{
+input,
+textarea,
+select {
+  font-family: 'Igra Sans', sans-serif !important;
   font-size: 15px;
   font-weight: 400;
   letter-spacing: 0.2px;
+  color: #EEEEEE !important;
+  background: #1B1B1B !important;
+  border: 1px solid #050505 !important;
+  border-radius: 12px;
+  padding: 13px 15px;
+  outline: none;
+  box-shadow: none;
+  transition: all 0.2s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #777;
+  color: #777777 !important;
   opacity: 1;
 }
+
+input:focus,
+textarea:focus,
+select:focus {
+  background: #222222 !important;
+  border-color: #444444 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.04);
+    }
 </style>
 </head>
 
