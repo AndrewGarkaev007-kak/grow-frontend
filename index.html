@@ -3,276 +3,272 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GROW</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090e13;color:#f5f7fa;font-family:Arial,sans-serif;padding-bottom:80px}
-header{height:65px;background:#111922;border-bottom:1px solid #26313c;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:900;color:#69e99a;letter-spacing:2px}
-input,textarea{background:#202a35;color:white;border:1px solid #34414e;border-radius:10px;padding:12px;width:100%;font:inherit;outline:none}
+:root{--bg:#090909;--panel:#111;--panel2:#181818;--line:#262626;--text:#f5f5f5;--muted:#858585}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
-.search{width:45%;max-width:300px}
-.layout{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px}
-.panel,.post{background:#111922;border:1px solid #26313c;border-radius:15px;padding:17px}
-.sidebar{height:max-content;position:sticky;top:85px}
-.menu{display:flex;flex-direction:column;gap:7px}
-.menu button{background:transparent;color:#c5ced8;border:0;text-align:left;padding:13px;border-radius:9px;font-size:15px}
-.menu button.active,.menu button:hover{background:#1d3028;color:#69e99a}
+.app{max-width:1100px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+.sidebar{height:100vh;position:sticky;top:0;padding:28px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;margin:5px 12px 42px}
+.logo span{color:#777}
+.nav{display:grid;gap:9px}
+.nav button{border:0;background:transparent;color:#aaa;text-align:left;padding:15px 13px;border-radius:12px;font-size:15px}
+.nav button.active,.nav button:hover{background:#202020;color:white}
+.nav button b{display:inline-block;width:29px;font-size:19px}
+.sidebar-bottom{margin-top:auto;color:#666;font-size:12px;padding:12px}
 main{min-width:0}
-.section{display:none;flex-direction:column;gap:16px}
-.section.active{display:flex}
-h2{font-size:23px;margin-bottom:8px}
-.muted{color:#87939f;font-size:13px}
-.green{background:#69e99a;color:#07130c;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
-.create textarea{height:90px;margin:12px 0;resize:vertical}
-.post{margin-bottom:14px}
-.posthead{display:flex;align-items:center;gap:11px;margin-bottom:13px}
-.avatar{width:44px;height:44px;border-radius:50%;background:#244b39;color:#69e99a;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;flex-shrink:0}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;background:#090909ed;z-index:5;backdrop-filter:blur(15px)}
+.topbar strong{font-size:18px}
+.topbar small{color:var(--muted)}
+.content{max-width:720px;margin:auto;padding:25px 22px 100px}
+.page{display:none}.page.active{display:block}
+h2{font-size:24px;margin:4px 0 22px}
+.muted{color:var(--muted)}
+.stories{display:flex;gap:16px;overflow:auto;padding:8px 0 23px}
+.story{min-width:65px;text-align:center;font-size:11px;color:#aaa}
+.story .avatar{margin:auto auto 7px;border:2px solid #777;padding:3px}
+.avatar{width:48px;height:48px;border-radius:50%;background:#292929;display:grid;place-items:center;font-weight:bold;color:white;overflow:hidden;flex-shrink:0}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-bottom:14px}
-.actions{border-top:1px solid #26313c;padding-top:12px;display:flex;gap:18px}
-.actions button{background:none;border:0;color:#aab5c1}
-.actions button.liked{color:#69e99a}
-.profile{text-align:center}
-.bigavatar{width:100px;height:100px;border-radius:50%;background:#244b39;color:#69e99a;display:flex;align-items:center;justify-content:center;font-size:36px;margin:15px auto;overflow:hidden}
-.bigavatar img{width:100%;height:100%;object-fit:cover}
-.profile input,.profile textarea{margin:8px 0}
-.usercard{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.userleft{display:flex;align-items:center;gap:10px;min-width:0}
-.smallbtn{background:#20352a;color:#69e99a;border:0;border-radius:8px;padding:9px 12px}
-.empty{text-align:center;padding:25px;color:#87939f}
+.postbox,.post,.person,.chat,.profile-card,.settings{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.postbox{padding:16px}
+.postbox textarea{width:100%;resize:vertical;min-height:75px;background:transparent;border:0;color:white;outline:none;padding:10px 0}
+.postbox-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{background:white;color:#090909;border:0;border-radius:10px;padding:10px 16px;font-weight:bold}
+.btn.secondary{background:#242424;color:white}
+.post{padding:17px}
+.post-head{display:flex;align-items:center;gap:11px}
+.post-head .meta{flex:1}
+.post-head strong{font-size:14px}
+.post-head small{display:block;color:var(--muted);margin-top:4px}
+.post-text{line-height:1.55;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-image{width:100%;max-height:430px;object-fit:cover;border-radius:12px;margin:4px 0 12px}
+.post-actions{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:13px;color:#aaa}
+.action{background:none;border:0;color:inherit}
+.action.liked{color:white}
+.person,.chat{display:flex;align-items:center;gap:13px;padding:15px}
+.person .info,.chat .info{flex:1;min-width:0}
+.person strong,.chat strong{font-size:14px}
+.person small,.chat small{display:block;color:var(--muted);margin-top:5px}
+.search{width:100%;background:#171717;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;outline:none;margin-bottom:18px}
+.profile-card{padding:24px;text-align:center}
+.profile-card .avatar{width:90px;height:90px;margin:0 auto 15px;font-size:25px}
+.profile-card h2{margin:8px 0}
+.stats{display:flex;justify-content:center;gap:35px;margin:22px 0}
+.stats strong{display:block;font-size:19px}
+.stats small{color:var(--muted)}
+.profile-edit{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea{width:100%;background:#1b1b1b;border:1px solid var(--line);padding:12px;border-radius:9px;color:white;outline:none}
+.field textarea{min-height:75px;resize:vertical}
+.empty{text-align:center;padding:45px 15px;color:var(--muted)}
+.chat-window{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-height:250px;margin-bottom:12px}
+.bubble{padding:11px 14px;border-radius:14px;background:#252525;margin:9px 0;max-width:85%;line-height:1.4}
+.bubble.mine{background:#eee;color:#111;margin-left:auto}
+.chat-compose{display:flex;gap:8px}
+.chat-compose input{flex:1;min-width:0;background:#191919;border:1px solid var(--line);padding:13px;border-radius:10px;color:white}
 .mobile-nav{display:none}
 @media(max-width:700px){
- .layout{display:block;padding:12px}
- .sidebar{display:none}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;width:100%;height:68px;background:#111922;border-top:1px solid #26313c;justify-content:space-around;align-items:center;z-index:10}
- .mobile-nav button{background:none;border:0;color:#69e99a;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:20px}
- .mobile-nav small{font-size:10px;color:#c5ced8}
- header{padding:0 12px}
- .search{width:48%}
+.app{display:block}.sidebar{display:none}
+.topbar{height:60px;padding:0 18px}
+.content{padding:20px 14px 95px}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101010f5;border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
+.mobile-nav button{background:none;border:0;color:#888;font-size:20px;padding:7px}
+.mobile-nav button.active{color:white}
+.mobile-nav small{display:block;font-size:9px;margin-top:3px}
 }
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">GROW</div>
- <input class="search" id="search" placeholder="Поиск..." oninput="searchAll()">
- <div>🌱</div>
-</header>
-
-<div class="layout">
-<aside class="sidebar panel">
- <div class="menu" id="desktopMenu">
-  <button class="active" onclick="showPage('home',this)">🏠 Главная</button>
-  <button onclick="showPage('profile',this)">👤 Профиль</button>
-  <button onclick="showPage('friends',this)">👥 Друзья</button>
-  <button onclick="showPage('messages',this)">💬 Сообщения</button>
-  <button onclick="showPage('settings',this)">⚙️ Настройки</button>
- </div>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">GROW<span>.</span></div>
+<nav class="nav">
+<button class="active" data-page="feed"><b>⌂</b>Лента</button>
+<button data-page="friends"><b>♧</b>Друзья</button>
+<button data-page="messages"><b>✉</b>Сообщения</button>
+<button data-page="search"><b>⌕</b>Поиск</button>
+<button data-page="notifications"><b>♡</b>Уведомления</button>
+<button data-page="profile"><b>◉</b>Профиль</button>
+</nav>
+<div class="sidebar-bottom">GROW SOCIAL · 2.0</div>
 </aside>
-
 <main>
-<section class="section active" id="home">
- <div>
-  <h2>Добро пожаловать в GROW 🌱</h2>
-  <p class="muted">Расти. Общайся. Создавай.</p>
- </div>
- <div class="panel create">
-  <h3>Создать публикацию</h3>
-  <textarea id="postText" placeholder="Что у тебя нового?"></textarea>
-  <button class="green" onclick="addPost()">Опубликовать</button>
- </div>
- <div id="feed"></div>
+<header class="topbar">
+<strong id="pageTitle">Лента</strong>
+<small>GROW SOCIAL</small>
+</header>
+<div class="content">
+<section class="page active" id="feed">
+<h2>Твоя лента</h2>
+<div class="stories">
+<div class="story"><div class="avatar">+</div>Добавить</div>
+<div class="story"><div class="avatar">А</div>alex</div>
+<div class="story"><div class="avatar">М</div>maria</div>
+<div class="story"><div class="avatar">D</div>dan</div>
+<div class="story"><div class="avatar">K</div>katya</div>
+</div>
+<div class="postbox">
+<textarea id="postText" placeholder="О чём думаешь?"></textarea>
+<div class="postbox-bottom">
+<label class="muted" style="font-size:12px">＋ Фото <input id="postPhoto" type="file" accept="image/*" hidden></label>
+<button class="btn" onclick="addPost()">Опубликовать</button>
+</div>
+</div>
+<div id="feedPosts"></div>
 </section>
 
-<section class="section" id="profile">
- <div class="panel profile">
-  <h2>Мой профиль</h2>
-  <div class="bigavatar" id="bigAvatar">G</div>
-  <label class="green">
-   Изменить фотографию
-   <input type="file" id="photoInput" accept="image/*" hidden>
-  </label>
-  <input id="editName" placeholder="Твоё имя">
-  <input id="editUsername" placeholder="@username">
-  <textarea id="editBio" placeholder="Расскажи о себе"></textarea>
-  <button class="green" onclick="saveProfile()">Сохранить профиль</button>
-  <p class="muted" id="profileStatus"></p>
- </div>
+<section class="page" id="friends">
+<h2>Друзья</h2>
+<input class="search" placeholder="Найти человека..." oninput="filterPeople(this.value)">
+<div id="peopleList"></div>
 </section>
 
-<section class="section" id="friends">
- <div class="panel">
-  <h2>Пользователи GROW 👥</h2>
-  <p class="muted">Знакомься и добавляй друзей.</p>
-  <div id="users"></div>
- </div>
+<section class="page" id="messages">
+<h2>Сообщения</h2>
+<div id="chatList">
+<div class="chat" onclick="openChat('Александр')"><div class="avatar">А</div><div class="info"><strong>Александр</strong><small>Нажми, чтобы открыть диалог</small></div><span>›</span></div>
+<div class="chat" onclick="openChat('Мария')"><div class="avatar">М</div><div class="info"><strong>Мария</strong><small>Начни новый разговор</small></div><span>›</span></div>
+</div>
+<div id="chatArea" style="display:none">
+<div class="person"><button class="action" onclick="closeChat()">←</button><div class="avatar" id="chatAvatar">А</div><strong id="chatName"></strong></div>
+<div class="chat-window" id="chatMessages"></div>
+<div class="chat-compose"><input id="messageInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">➤</button></div>
+</div>
 </section>
 
-<section class="section" id="messages">
- <div class="panel">
-  <h2>Сообщения 💬</h2>
-  <p class="empty">Личные сообщения появятся после подключения сервера.</p>
- </div>
+<section class="page" id="search">
+<h2>Поиск</h2>
+<input class="search" placeholder="Поиск по публикациям..." oninput="searchPosts(this.value)">
+<div id="searchResults"></div>
 </section>
 
-<section class="section" id="settings">
- <div class="panel">
-  <h2>Настройки ⚙️</h2>
-  <p class="muted">Локальные данные этого браузера.</p><br>
-  <button class="green" onclick="resetApp()">Сбросить данные</button>
- </div>
+<section class="page" id="notifications">
+<h2>Уведомления</h2>
+<div class="empty">♡<br><br>Здесь будут твои уведомления</div>
 </section>
+
+<section class="page" id="profile">
+<div class="profile-card">
+<div class="avatar" id="profileAvatar">G</div>
+<h2 id="profileName">GROW User</h2>
+<p class="muted" id="profileUsername">@grow_user</p>
+<p id="profileBio" style="margin-top:12px">Добро пожаловать в GROW.</p>
+<div class="stats">
+<div><strong id="postCount">0</strong><small>публикаций</small></div>
+<div><strong>0</strong><small>друзей</small></div>
+<div><strong>0</strong><small>подписки</small></div>
+</div>
+<div class="profile-edit">
+<h3>Редактировать профиль</h3>
+<div class="field"><label>Имя</label><input id="editName" placeholder="Твоё имя"></div>
+<div class="field"><label>Имя пользователя</label><input id="editUsername" placeholder="username"></div>
+<div class="field"><label>О себе</label><textarea id="editBio" placeholder="Расскажи о себе"></textarea></div>
+<div class="field"><label>Аватар</label><input id="avatarFile" type="file" accept="image/*"></div>
+<button class="btn" onclick="saveProfile()">Сохранить</button>
+</div>
+</div>
+</section>
+</div>
 </main>
 </div>
 
 <nav class="mobile-nav">
- <button onclick="showPage('home')">🏠<small>Главная</small></button>
- <button onclick="showPage('profile')">👤<small>Профиль</small></button>
- <button onclick="showPage('friends')">👥<small>Друзья</small></button>
- <button onclick="showPage('messages')">💬<small>Чаты</small></button>
+<button class="active" data-page="feed">⌂<small>Лента</small></button>
+<button data-page="friends">♧<small>Друзья</small></button>
+<button data-page="messages">✉<small>Чаты</small></button>
+<button data-page="search">⌕<small>Поиск</small></button>
+<button data-page="profile">◉<small>Профиль</small></button>
 </nav>
 
 <script>
-const get=(key,defaultValue)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(defaultValue));
-let profile=get('growProfile',{name:'Пользователь',username:'@grow_user',bio:'',avatar:''});
-let posts=get('growPosts',[]);
-let friends=get('growFriends',[]);
-
-const demoUsers=[
- {name:'Александр',username:'@alex',bio:'Развиваюсь каждый день'},
- {name:'Мария',username:'@maria',bio:'Люблю творчество'},
- {name:'Дмитрий',username:'@dmitry',bio:'Создаю новое'}
+const $=id=>document.getElementById(id);
+let posts=JSON.parse(localStorage.getItem('grow_posts')||'[]');
+let profile=JSON.parse(localStorage.getItem('grow_profile')||'{}');
+let activeChat='';
+let chats=JSON.parse(localStorage.getItem('grow_chats')||'{}');
+const people=[
+{name:'Александр',user:'alex',letter:'А'},
+{name:'Мария',user:'maria',letter:'М'},
+{name:'Даниил',user:'dan',letter:'Д'},
+{name:'Катя',user:'katya',letter:'К'}
 ];
-
-function persist(){
- localStorage.setItem('growProfile',JSON.stringify(profile));
- localStorage.setItem('growPosts',JSON.stringify(posts));
- localStorage.setItem('growFriends',JSON.stringify(friends));
+function savePosts(){localStorage.setItem('grow_posts',JSON.stringify(posts))}
+function avatarHTML(letter){return '<div class="avatar">'+letter+'</div>'}
+function showPage(page){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+$(page).classList.add('active');
+document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+const titles={feed:'Лента',friends:'Друзья',messages:'Сообщения',search:'Поиск',notifications:'Уведомления',profile:'Профиль'};
+$('pageTitle').textContent=titles[page];
 }
-
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderPosts(target='feedPosts',list=posts){
+$(target).innerHTML=list.length?list.slice().reverse().map(p=>`
+<article class="post">
+<div class="post-head"><div class="avatar">${escapeHTML(p.letter||'G')}</div><div class="meta"><strong>${escapeHTML(p.name||'GROW User')}</strong><small>@${escapeHTML(p.username||'grow_user')} · ${escapeHTML(p.date||'сейчас')}</small></div></div>
+<div class="post-text">${escapeHTML(p.text)}</div>
+${p.photo?`<img class="post-image" src="${p.photo}">`:''}
+<div class="post-actions"><button class="action ${p.liked?'liked':''}" onclick="likePost('${p.id}')">♡ ${p.likes||0}</button><span>◯ Комментировать</span><button class="action" onclick="sharePost('${p.id}')">↗ Поделиться</button></div>
+</article>`).join(''):'<div class="empty">Пока здесь пусто.<br>Опубликуй что-нибудь первым!</div>';
+if(target==='feedPosts')$('postCount').textContent=posts.length;
 }
-
-function avatarHTML(user){
- return user.avatar
- ? `<img src="${user.avatar}" alt="Аватар">`
- : safe((user.name||'G').charAt(0).toUpperCase());
-}
-
-function showPage(id,button){
- document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.menu button').forEach(x=>x.classList.remove('active'));
- if(button)button.classList.add('active');
- if(id==='friends')renderUsers();
- if(id==='profile')loadProfile();
-}
-
-function loadProfile(){
- document.getElementById('editName').value=profile.name;
- document.getElementById('editUsername').value=profile.username;
- document.getElementById('editBio').value=profile.bio;
- document.getElementById('bigAvatar').innerHTML=avatarHTML(profile);
-}
-
-function saveProfile(){
- profile.name=document.getElementById('editName').value.trim()||'Пользователь';
- profile.username=document.getElementById('editUsername').value.trim()||'@grow_user';
- profile.bio=document.getElementById('editBio').value.trim();
- persist();
- loadProfile();
- renderPosts();
- document.getElementById('profileStatus').textContent='Профиль сохранён!';
-}
-
-document.getElementById('photoInput').addEventListener('change',e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(file.size>2*1024*1024){alert('Выбери фото размером до 2 МБ');return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  profile.avatar=reader.result;
-  persist();
-  loadProfile();
- };
- reader.readAsDataURL(file);
-});
-
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addPost(){
- const input=document.getElementById('postText');
- const text=input.value.trim();
- if(!text){alert('Напиши текст публикации');return;}
- posts.unshift({id:Date.now(),author:profile.name,username:profile.username,avatar:profile.avatar,text,likes:0,liked:false,time:new Date().toLocaleString('ru-RU')});
- persist();
- input.value='';
- renderPosts();
+const text=$('postText').value.trim(),file=$('postPhoto').files[0];
+if(!text&&!file)return;
+const make=photo=>{
+posts.push({id:String(Date.now()),text,photo,likes:0,liked:false,name:profile.name||'GROW User',username:profile.username||'grow_user',letter:(profile.name||'G').charAt(0).toUpperCase(),date:new Date().toLocaleString('ru-RU')});
+savePosts();$('postText').value='';$('postPhoto').value='';renderPosts();
+};
+if(file){const r=new FileReader();r.onload=()=>make(r.result);r.readAsDataURL(file)}else make('');
 }
-
-function toggleLike(id){
- const p=posts.find(x=>x.id===id);
- if(!p)return;
- p.liked=!p.liked;
- p.likes+=p.liked?1:-1;
- persist();
- renderPosts();
+function likePost(id){const p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));savePosts();renderPosts();searchPosts($('search').querySelector('input').value)}
+function sharePost(id){const p=posts.find(x=>x.id===id);if(p&&navigator.clipboard)navigator.clipboard.writeText(p.text).then(()=>alert('Текст публикации скопирован'))}
+function renderPeople(list=people){
+$('peopleList').innerHTML=list.map(p=>`<div class="person">${avatarHTML(p.letter)}<div class="info"><strong>${p.name}</strong><small>@${p.user}</small></div><button class="btn secondary" onclick="this.textContent=this.textContent==='Добавить'?'Отправлено':'Добавить'">Добавить</button></div>`).join('')||'<div class="empty">Ничего не найдено</div>';
 }
-
-function renderPosts(list=posts){
- const feed=document.getElementById('feed');
- if(!list.length){feed.innerHTML='<div class="panel empty">Публикаций пока нет. Создай первую! 🌱</div>';return;}
- feed.innerHTML=list.map(p=>`
- <article class="post">
-  <div class="posthead">
-   <div class="avatar">${p.avatar?`<img src="${p.avatar}">`:safe((p.author||'G')[0])}</div>
-   <div><b>${safe(p.author)}</b><div class="muted">${safe(p.time||'')}</div></div>
-  </div>
-  <div class="posttext">${safe(p.text)}</div>
-  <div class="actions">
-   <button class="${p.liked?'liked':''}" onclick="toggleLike(${p.id})">${p.liked?'♥':'♡'} Нравится (${p.likes})</button>
-  </div>
- </article>`).join('');
+function filterPeople(q){renderPeople(people.filter(p=>(p.name+' '+p.user).toLowerCase().includes(q.toLowerCase())))}
+function searchPosts(q){const found=posts.filter(p=>(p.text+' '+p.name+' '+p.username).toLowerCase().includes(q.toLowerCase()));renderPosts('searchResults',found)}
+function openChat(name){
+activeChat=name;$('chatList').style.display='none';$('chatArea').style.display='block';$('chatName').textContent=name;$('chatAvatar').textContent=name[0];renderChat();
 }
-
-function renderUsers(query=''){
- const box=document.getElementById('users');
- const all=demoUsers.filter(u=>(u.name+' '+u.username).toLowerCase().includes(query.toLowerCase()));
- box.innerHTML=all.map(u=>`
- <div class="usercard">
-  <div class="userleft">
-   <div class="avatar">${safe(u.name[0])}</div>
-   <div><b>${safe(u.name)}</b><div class="muted">${safe(u.username)}</div></div>
-  </div>
-  <button class="smallbtn" onclick="addFriend('${u.username}')">${friends.includes(u.username)?'Добавлен':'Добавить'}</button>
- </div>`).join('')||'<p class="empty">Пользователи не найдены.</p>';
+function closeChat(){$('chatList').style.display='block';$('chatArea').style.display='none';activeChat=''}
+function renderChat(){
+const arr=chats[activeChat]||[];
+$('chatMessages').innerHTML=arr.map(m=>`<div class="bubble ${m.mine?'mine':''}">${escapeHTML(m.text)}</div>`).join('')||'<div class="empty">Начни общение</div>';
 }
-
-function addFriend(username){
- if(!friends.includes(username))friends.push(username);
- persist();
- renderUsers();
+function sendMessage(){
+const input=$('messageInput'),text=input.value.trim();if(!text||!activeChat)return;
+chats[activeChat]=chats[activeChat]||[];chats[activeChat].push({text,mine:true});
+localStorage.setItem('grow_chats',JSON.stringify(chats));input.value='';renderChat();
 }
-
-function searchAll(){
- const q=document.getElementById('search').value.toLowerCase();
- showPage('home');
- renderPosts(posts.filter(p=>(p.text+' '+p.author).toLowerCase().includes(q)));
+function saveProfile(){
+profile.name=$('editName').value.trim()||'GROW User';
+profile.username=$('editUsername').value.trim().replace(/^@/,'')||'grow_user';
+profile.bio=$('editBio').value.trim();
+const file=$('avatarFile').files[0];
+const finish=photo=>{
+if(photo)profile.photo=photo;
+localStorage.setItem('grow_profile',JSON.stringify(profile));renderProfile();
+};
+if(file){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else finish();
 }
-
-function resetApp(){
- if(!confirm('Удалить сохранённые данные GROW в этом браузере?'))return;
- localStorage.removeItem('growProfile');
- localStorage.removeItem('growPosts');
- localStorage.removeItem('growFriends');
- location.reload();
+function renderProfile(){
+$('profileName').textContent=profile.name||'GROW User';
+$('profileUsername').textContent='@'+(profile.username||'grow_user');
+$('profileBio').textContent=profile.bio||'Добро пожаловать в GROW.';
+$('profileAvatar').innerHTML=profile.photo?'<img src="'+profile.photo+'">':escapeHTML((profile.name||'G').charAt(0).toUpperCase());
+$('editName').value=profile.name||'';
+$('editUsername').value=profile.username||'';
+$('editBio').value=profile.bio||'';
 }
-
-loadProfile();
-renderPosts();
-renderUsers();
+renderPosts();renderPeople();renderProfile();
 </script>
 </body>
 </html>
+
